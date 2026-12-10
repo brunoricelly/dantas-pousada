@@ -20,6 +20,7 @@ export const site = {
   reviews: '5 avaliações',
   checkIn: '14h',
   checkOut: '12h',
+  checkInGraphic: '/media/dantas-pousada/dantas-pousada-checkin-checkout.jpg',
 };
 
 export const navigation = [
@@ -53,6 +54,18 @@ export const gallery = [
     src: getMediaUrl(`${localMediaPath}/dantas-pousada-capa.jpg`, `${r2MediaPrefix}/imagem%20faxada.jpeg`),
     alt: 'Fachada da Dantas Pousada em Quixadá',
     label: 'Fachada Principal',
+  },
+  {
+    type: 'image',
+    src: `${localMediaPath}/dantas-pousada-quarto-com-frigobar.jpg`,
+    alt: 'Quarto com cama de casal, frigobar, pia e ventilação na Dantas Pousada',
+    label: 'Quarto com frigobar',
+  },
+  {
+    type: 'image',
+    src: `${localMediaPath}/dantas-pousada-quarto-sem-frigobar.jpg`,
+    alt: 'Quarto com cama de casal, ar-condicionado, TV e bancada na Dantas Pousada',
+    label: 'Quarto sem frigobar',
   },
   {
     type: 'image',

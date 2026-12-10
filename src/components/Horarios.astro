@@ -47,6 +47,10 @@ const msg = encodeURIComponent('Olá, Dantas Pousada! Vim pelo site e quero cons
       </article>
     </div>
 
+    <figure data-reveal class="mx-auto mt-10 max-w-sm overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-2 shadow-soft">
+      <img src={site.checkInGraphic} alt="Check-in a partir das 14h e check-out até às 12h do outro dia na Dantas Pousada" width="1000" height="1778" loading="lazy" class="h-auto w-full rounded-[1.6rem]" />
+    </figure>
+
     <div data-reveal class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
       <a href={`${site.whatsappLink}?text=${msg}`} target="_blank" rel="noreferrer" class="btn-primary">Consultar disponibilidade</a>
       <span class="text-sm text-slate-500">Resposta rápida pelo WhatsApp · {site.whatsapp}</span>
