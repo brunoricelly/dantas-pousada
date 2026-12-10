@@ -18,6 +18,8 @@ export const site = {
   googleTravel: 'https://www.google.com.br/travel/hotels/entity/CgsIq4y-s9uw5drnARAB',
   rating: '5.0',
   reviews: '5 avaliações',
+  checkIn: '14h',
+  checkOut: '12h',
 };
 
 export const navigation = [

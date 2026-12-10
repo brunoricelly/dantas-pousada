@@ -1,0 +1,80 @@
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<script is:inline>
+  document.documentElement.classList.add('js');
+  function init() {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = document.querySelectorAll('[data-reveal]');
+    if (reduce || !('IntersectionObserver' in window)) {
+      els.forEach(function (e) { e.classList.add('is-in'); });
+      document.querySelectorAll('.clock').forEach(function (c) { c.classList.add('is-in'); setClock(c); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add('is-in');
+          if (en.target.classList.contains('clock')) setClock(en.target);
+          io.unobserve(en.target);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+      els.forEach(function (e) { io.observe(e); });
+    }
+    function setClock(c) {
+      var h = Number(c.dataset.clockH || 12);
+      var hh = c.querySelector('[data-hand="h"]'), mm = c.querySelector('[data-hand="m"]');
+      c.classList.add('is-in');
+      requestAnimationFrame(function () {
+        hh.style.transform = 'rotate(' + ((h % 12) * 30) + 'deg)';
+        mm.style.transform = 'rotate(360deg)';
+      });
+    }
+
+    // barra de progresso + parallax leve (rAF, só transform)
+    var bar = document.getElementById('scroll-progress');
+    var par = document.querySelectorAll('[data-parallax]');
+    var tick = false;
+    function onScroll() {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () {
+        var max = document.documentElement.scrollHeight - innerHeight;
+        if (bar && max > 0) bar.style.transform = 'scaleX(' + Math.min(1, scrollY / max) + ')';
+        if (!reduce && scrollY < innerHeight * 1.4) par.forEach(function (p) {
+          p.style.transform = 'translate3d(0,' + (scrollY * Number(p.dataset.parallax)) + 'px,0) scale(1.08)';
+        });
+        tick = false;
+      });
+    }
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // tilt sutil só com mouse
+    if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('[data-tilt]').forEach(function (el) {
+        el.classList.add('tilt');
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          el.style.transform = 'perspective(900px) rotateY(' + (x * 5) + 'deg) rotateX(' + (-y * 5) + 'deg)';
+        });
+        el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+      });
+    }
+
+    // vídeo: carrega só quando visível; respeita reduced-motion e economia de dados
+    var v = document.getElementById('hero-video'), t = document.getElementById('video-toggle'), ic = document.getElementById('video-icon');
+    if (v) {
+      var saver = navigator.connection && navigator.connection.saveData;
+      function setIcon() { ic.textContent = v.paused ? '▶' : '❚❚'; t.setAttribute('aria-label', v.paused ? 'Reproduzir vídeo' : 'Pausar vídeo'); }
+      t.addEventListener('click', function () {
+        if (!v.src) v.src = v.dataset.src;
+        v.paused ? v.play().catch(function () {}) : v.pause();
+      });
+      v.addEventListener('play', setIcon); v.addEventListener('pause', setIcon);
+      setIcon();
+      if (!reduce && !saver && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (en, o) {
+          if (en[0].isIntersecting) { v.src = v.dataset.src; v.play().catch(function () {}); o.disconnect(); }
+        }, { threshold: 0.25 }).observe(v);
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+</script>

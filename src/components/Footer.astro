@@ -15,7 +15,9 @@ import { navigation, site } from '@/data/site';
       </div>
     </div>
     <div>
-      <h2 class="font-black">Contato</h2>
+      <h2 class="font-black">Horários</h2>
+      <div class="mt-4 grid gap-2 text-blue-100"><span>Check-in: a partir das {site.checkIn}</span><span>Check-out: até às {site.checkOut}</span></div>
+      <h2 class="mt-6 font-black">Contato</h2>
       <div class="mt-4 grid gap-2 text-blue-100">
         <a href={`tel:${site.phone.replace(/\D/g, '')}`}>{site.phone}</a>
         <a href={site.whatsappLink} target="_blank" rel="noreferrer">{site.whatsapp}</a>
