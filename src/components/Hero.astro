@@ -10,7 +10,7 @@ const thumbs = [gallery[1], gallery[2], gallery[3], gallery[4]];
     <div class="absolute right-0 top-28 h-[28rem] w-[28rem] rounded-full bg-dantas-blue/25 blur-3xl float-slow" style="animation-delay:-4s"></div>
   </div>
 
-  <div class="container-page relative z-10 grid items-center gap-10 py-10 lg:grid-cols-[1fr_.9fr] lg:py-12">
+  <div class="container-page relative z-10 grid items-center gap-10 py-10 pb-16 lg:grid-cols-[1fr_.9fr] lg:py-12 lg:pb-20">
     <div>
       <span data-reveal class="eyebrow !border-white/15 !bg-white/10 !text-orange-100 backdrop-blur-xl">
         <span class="pulse-dot h-2 w-2 rounded-full bg-emerald-400"></span> Centro de Quixadá · CE
@@ -54,9 +54,9 @@ const thumbs = [gallery[1], gallery[2], gallery[3], gallery[4]];
           </div>
         </div>
       </div>
-      <div class="mt-4 grid grid-cols-4 gap-3">
+      <div class="mt-4 grid grid-cols-4 gap-3 lg:pr-12">
         {thumbs.map((item) => (
-          <img src={item.src} alt={item.alt} class="h-20 w-full rounded-2xl border border-white/10 object-cover shadow-glow sm:h-24" loading="lazy" />
+          <img src={item.src} alt={item.alt} class="aspect-[4/3] w-full rounded-2xl border border-white/15 object-cover object-center shadow-glow" loading="lazy" />
         ))}
       </div>
     </div>

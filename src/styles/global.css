@@ -208,3 +208,5 @@
   .marquee, .float-slow, .pulse-dot::after { animation: none; }
   .hero-photo, .tilt, .clock-hand { transition: none; }
 }
+
+section[id], figure[id] { scroll-margin-top: 5.5rem; }
